@@ -1,0 +1,319 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLIPRO | Corian Sur Mesure</title>
+    <style>
+        /* Styles de base pour un design épuré */
+        :root {
+            --primary: #1a252f;
+            --accent: #3498db;
+            --text: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-color: #f4f7f6;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            background-image: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+        }
+        header h1 { margin: 0; font-size: 3rem; letter-spacing: 3px; }
+        header p { margin-top: 10px; font-size: 1.2rem; font-weight: 300; color: #bdc3c7; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        
+        /* Section Produits */
+        .products {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .card h3 { color: var(--primary); font-size: 1.4rem; }
+        
+        /* Boutons et Formulaire */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { background-color: #2980b9; }
+        
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 4rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, textarea {
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: var(--primary);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* --- Styles pour l'Assistant IA --- */
+        .ai-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f2f6 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 4rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 2px solid #e1e5e8;
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-section::before {
+            content: '✨';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.05;
+        }
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        .ai-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent);
+            display: none;
+            line-height: 1.6;
+        }
+        .ai-btn {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .ai-btn:hover { background-color: #1a252f; }
+        .ai-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        
+        .loader {
+            display: none;
+            margin-top: 1rem;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .error-msg {
+            color: #e74c3c;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>OLIPRO</h1>
+        <p>Le Corian sur mesure, sculpté pour votre intérieur.</p>
+    </header>
+
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary);">Nos Spécialités</h2>
+        <div class="products">
+            <div class="card">
+                <h3>Plans de Travail</h3>
+                <p>Cuisines modernes et hygiéniques. Des matériaux d'avant-garde, solides et sans joints visibles.</p>
+                <a href="#devis" class="btn">Demander un devis</a>
+            </div>
+            <div class="card">
+                <h3>Vasques & Salles de Bain</h3>
+                <p>Créations thermoformées aux courbes parfaites. Élégance et douceur au toucher.</p>
+                <a href="#devis" class="btn">Demander un devis</a>
+            </div>
+            <div class="card">
+                <h3>Mobilier Design</h3>
+                <p>Banques d'accueil, tables et créations architecturales uniques pour particuliers et pros.</p>
+                <a href="#devis" class="btn">Demander un devis</a>
+            </div>
+        </div>
+
+        <!-- Section Assistant IA -->
+        <div id="ai-assistant" class="ai-section">
+            <div class="ai-header">
+                <h2 style="margin:0; color: var(--primary);">Assistant de Conception IA ✨</h2>
+            </div>
+            <p style="color: #7f8c8d;">Vous ne savez pas par où commencer ? Décrivez votre projet (pièce, couleurs, ambiance) et notre intelligence artificielle vous suggérera des finitions en Corian et préparera votre demande de devis !</p>
+            
+            <textarea id="ai-prompt" rows="4" style="width: 100%; box-sizing: border-box;" placeholder="Ex: J'ai une cuisine très lumineuse et je voudrais un îlot central moderne. Que me conseillez-vous ?"></textarea>
+            
+            <button id="ai-trigger" class="ai-btn">Générer des idées & mon devis ✨</button>
+            <div id="ai-loader" class="loader">✨ L'IA d'OLIPRO analyse votre projet (cela peut prendre quelques secondes)...</div>
+            <div id="ai-error" class="error-msg"></div>
+            
+            <div id="ai-result-container" class="ai-result">
+                <div id="ai-output"></div>
+                <button id="copy-to-form" class="btn" style="margin-top: 20px; width: 100%;">Utiliser ce texte pour mon devis 👇</button>
+            </div>
+        </div>
+
+        <!-- Section Devis (Formulaire) -->
+        <div id="devis" class="contact-section">
+            <h2 style="color: var(--primary);">Demander un devis sur mesure</h2>
+            <p style="color: #7f8c8d;">Envoyez-nous votre demande directement. Nous vous répondrons rapidement.</p>
+            
+            <!-- Le formulaire pointera vers ton adresse email via Formspree -->
+            <form action="https://formspree.io/miguel.olipro@gmail.com" method="POST">
+                <input type="text" name="nom" placeholder="Votre Nom complet" required>
+                <input type="email" name="email" placeholder="Votre adresse E-mail" required>
+                <textarea name="message" rows="6" placeholder="Décrivez votre projet en Corian (ou utilisez l'Assistant IA au-dessus)..." required></textarea>
+                <button type="submit" class="btn" style="font-size: 1.1rem;">Envoyer ma demande à OLIPRO</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 OLIPRO - Tous droits réservés.</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">Contact direct : miguel.olipro@gmail.com</p>
+    </footer>
+
+    <!-- Script de l'Assistant IA avec Gemini API -->
+    <script>
+        const apiKey = ""; // Ne rien mettre ici, le système s'en charge !
+        
+        const aiTrigger = document.getElementById('ai-trigger');
+        const aiPrompt = document.getElementById('ai-prompt');
+        const aiLoader = document.getElementById('ai-loader');
+        const aiError = document.getElementById('ai-error');
+        const aiResultContainer = document.getElementById('ai-result-container');
+        const aiOutput = document.getElementById('ai-output');
+        const copyToFormBtn = document.getElementById('copy-to-form');
+        const devisTextarea = document.querySelector('textarea[name="message"]');
+
+        async function fetchGeminiWithRetry(prompt, retries = 5) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { 
+                    parts: [{ 
+                        text: "Tu es un designer d'intérieur expert travaillant pour la boutique 'OLIPRO', spécialisée dans le Corian (Solid Surface). Le client te décrit son espace. Réponds brièvement. 1) Conseille chaleureusement 1 ou 2 couleurs/textures de Corian. 2) Termine avec un encart clair intitulé 'Description pour le devis' contenant un texte prêt à copier." 
+                    }] 
+                }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+
+        aiTrigger.addEventListener('click', async () => {
+            const userText = aiPrompt.value.trim();
+            if (!userText) {
+                aiError.textContent = "Veuillez décrire un peu votre projet d'abord !";
+                aiError.style.display = "block";
+                return;
+            }
+
+            aiError.style.display = "none";
+            aiResultContainer.style.display = "none";
+            aiTrigger.disabled = true;
+            aiLoader.style.display = "block";
+
+            try {
+                const responseText = await fetchGeminiWithRetry(userText);
+                
+                aiOutput.innerHTML = responseText
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                
+                aiLoader.style.display = "none";
+                aiResultContainer.style.display = "block";
+            } catch (error) {
+                aiLoader.style.display = "none";
+                aiError.textContent = "Oops ! L'IA d'OLIPRO a eu un petit problème de connexion. Veuillez réessayer.";
+                aiError.style.display = "block";
+            } finally {
+                aiTrigger.disabled = false;
+            }
+        });
+
+        copyToFormBtn.addEventListener('click', () => {
+            devisTextarea.value = aiOutput.innerText;
+            document.getElementById('devis').scrollIntoView({ behavior: 'smooth' });
+            
+            copyToFormBtn.textContent = "Copié dans le formulaire ! ✨";
+            setTimeout(() => { copyToFormBtn.textContent = "Utiliser ce texte pour mon devis 👇"; }, 2500);
+        });
+    </script>
+</body>
+</html>
+
+
+```
+
